@@ -230,7 +230,7 @@ export default function BlogListing({ blogs }: { blogs: BlogCardData[] }) {
                     </span>
                   </div>
                   <Image
-                    src={imageUrl(featuredBlog, 0, strapiUrl)}
+                    src={imageUrl(featuredBlog, 0, STRAPI_PUBLIC_URL)}
                     alt=""
                     width={1200}
                     height={800}
