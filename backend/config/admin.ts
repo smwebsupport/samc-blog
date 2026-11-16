@@ -3,6 +3,10 @@ import type { Core } from '@strapi/strapi';
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => ({
   auth: {
     secret: env('ADMIN_JWT_SECRET')!,
+    cookie: {
+      // The path must match the admin url path.
+      path: '/admin',
+    },
   },
   apiToken: {
     salt: env('API_TOKEN_SALT')!,
@@ -20,6 +24,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
     promoteEE: env.bool('FLAG_PROMOTE_EE', true),
     docLinks: env.bool('FLAG_DOC_LINKS', true),
   },
+  url: '/admin', 
 });
 
 export default config;

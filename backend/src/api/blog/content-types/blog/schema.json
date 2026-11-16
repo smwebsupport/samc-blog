@@ -45,13 +45,19 @@
       "relation": "oneToOne",
       "target": "api::author.author"
     },
-    "shared": {
+    "seo": {
       "type": "component",
       "component": "seo.seo",
-      "repeatable": true
+      "repeatable": false
     },
     "content": {
-      "type": "blocks"
+      "type": "blocks",
+      "required": true
+    },
+    "faqs": {
+      "type": "component",
+      "component": "faq.faq",
+      "repeatable": true
     }
   }
 }

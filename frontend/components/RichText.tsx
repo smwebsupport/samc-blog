@@ -20,9 +20,7 @@ export default function RichText({
         content={content}
         blocks={{
           paragraph: ({ children }) => (
-            <p className="mb-5 leading-8 text-gray-700">
-              {children}
-            </p>
+            <p className="mb-5 leading-8 text-gray-700">{children}</p>
           ),
 
           heading: ({ children, level }) => {
@@ -34,36 +32,23 @@ export default function RichText({
               5: "mb-3 mt-4 text-lg font-semibold",
               6: "mb-2 mt-4 text-base font-semibold",
             };
-
             const className = classes[level];
-
             switch (level) {
-              case 1:
-                return <h1 className={className}>{children}</h1>;
-              case 2:
-                return <h2 className={className}>{children}</h2>;
-              case 3:
-                return <h3 className={className}>{children}</h3>;
-              case 4:
-                return <h4 className={className}>{children}</h4>;
-              case 5:
-                return <h5 className={className}>{children}</h5>;
-              case 6:
-                return <h6 className={className}>{children}</h6>;
-              default:
-                return <p>{children}</p>;
+              case 1: return <h1 className={className}>{children}</h1>;
+              case 2: return <h2 className={className}>{children}</h2>;
+              case 3: return <h3 className={className}>{children}</h3>;
+              case 4: return <h4 className={className}>{children}</h4>;
+              case 5: return <h5 className={className}>{children}</h5>;
+              case 6: return <h6 className={className}>{children}</h6>;
+              default: return <p>{children}</p>;
             }
           },
 
           list: ({ children, format }) =>
             format === "ordered" ? (
-              <ol className="mb-5 list-decimal pl-6">
-                {children}
-              </ol>
+              <ol className="mb-5 list-decimal pl-6">{children}</ol>
             ) : (
-              <ul className="mb-5 list-disc pl-6">
-                {children}
-              </ul>
+              <ul className="mb-5 list-disc pl-6">{children}</ul>
             ),
 
           quote: ({ children }) => (
@@ -89,23 +74,14 @@ export default function RichText({
             </a>
           ),
         }}
+        
         modifiers={{
-          bold: ({ children }) => (
-            <strong>{children}</strong>
-          ),
-          italic: ({ children }) => (
-            <em>{children}</em>
-          ),
-          underline: ({ children }) => (
-            <u>{children}</u>
-          ),
-          strikethrough: ({ children }) => (
-            <del>{children}</del>
-          ),
+          bold: ({ children }) => <strong>{children}</strong>,
+          italic: ({ children }) => <em>{children}</em>,
+          underline: ({ children }) => <u>{children}</u>,
+          strikethrough: ({ children }) => <del>{children}</del>,
           code: ({ children }) => (
-            <code className="rounded bg-gray-100 px-1 py-0.5">
-              {children}
-            </code>
+            <code className="rounded bg-gray-100 px-1 py-0.5">{children}</code>
           ),
         }}
       />

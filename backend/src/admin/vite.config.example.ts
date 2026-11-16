@@ -8,5 +8,8 @@ export default (config: UserConfig) => {
         '@': '/src',
       },
     },
+     server: {
+      allowedHosts: ['smonstol1520', 'localhost'], // Add your system hostname
+    },
   });
 };
