@@ -489,7 +489,6 @@ export interface ApiBlogBlog extends Struct.CollectionTypeSchema {
       'oneToOne',
       'api::collection-type.collection-type'
     >;
-    content: Schema.Attribute.Blocks & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -503,6 +502,13 @@ export interface ApiBlogBlog extends Struct.CollectionTypeSchema {
     readingTime: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<5>;
     seo: Schema.Attribute.Component<'seo.seo', false>;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    Tiptap: Schema.Attribute.Text &
+      Schema.Attribute.CustomField<
+        'plugin::tiptap-editor.RichText',
+        {
+          preset: 'full';
+        }
+      >;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &

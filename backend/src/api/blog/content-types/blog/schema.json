@@ -50,9 +50,12 @@
       "component": "seo.seo",
       "repeatable": false
     },
-    "content": {
-      "type": "blocks",
-      "required": true
+    "Tiptap": {
+      "type": "customField",
+      "customField": "plugin::tiptap-editor.RichText",
+      "options": {
+        "preset": "full"
+      }
     },
     "faqs": {
       "type": "component",

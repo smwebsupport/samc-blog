@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_table_tables",
+  "info": {
+    "displayName": "table",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "tablehead": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

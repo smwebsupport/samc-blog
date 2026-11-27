@@ -6,6 +6,8 @@ import FAQAccordion from "@/components/FAQAccordion";
 import RichText from "@/components/RichText";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import TiptapContent from "@/components/TiptapContent";
+
 import {
   getBlogs,
   STRAPI_PUBLIC_URL,
@@ -146,7 +148,11 @@ export default async function BlogDetailPage({
           <div className="article-layout section-wrap">
             <div className="article-main-column">
               <div className="article-body" id="article-content">
-                <RichText content={blog.content} />
+                {(blog.Tiptap ?? blog.tiptap) ? (
+                  <TiptapContent content={blog.Tiptap ?? blog.tiptap} />
+                ) : (
+                  <RichText content={blog.content} />
+                )}
               </div>
               {blog.faqs?.length > 0 && (
                 <div id="faqs" className="article-faq">

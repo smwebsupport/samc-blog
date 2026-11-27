@@ -27,11 +27,23 @@ export interface SeoSeo extends Struct.ComponentSchema {
   };
 }
 
+export interface TableTable extends Struct.ComponentSchema {
+  collectionName: 'components_table_tables';
+  info: {
+    displayName: 'table';
+    icon: 'bulletList';
+  };
+  attributes: {
+    tablehead: Schema.Attribute.String;
+  };
+}
+
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
       'faq.faq': FaqFaq;
       'seo.seo': SeoSeo;
+      'table.table': TableTable;
     }
   }
 }
