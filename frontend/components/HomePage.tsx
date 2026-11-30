@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import ArrowIcon from "@/components/ArrowIcon";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import { STRAPI_PUBLIC_URL } from "@/lib/strapi";
 
 type Blog = {
   documentId: string;
@@ -107,7 +108,7 @@ function formatDate(date?: string | null) {
 }
 
 export default function HomePage({ blogs, categories }: HomePageProps) {
-const strapiUrl = "http://smonstol1520:1337";
+const strapiUrl = STRAPI_PUBLIC_URL;
   const [activeCategory, setActiveCategory] = useState("All articles");
   const [activeStory, setActiveStory] = useState(0);
   const [activePersona, setActivePersona] = useState<number | null>(null);
