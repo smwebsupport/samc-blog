@@ -1,16 +1,25 @@
-import HomePage from "@/components/HomePage";
-import { getBlogs, getCategories } from "@/lib/strapi";
+import type { Metadata } from "next";
+import BlogListing from "@/components/BlogListing";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import { getBlogs } from "@/lib/strapi";
 
-export default async function Home() {
-  const [blogsResult, categoriesResult] = await Promise.all([
-    getBlogs(),
-    getCategories(),
-  ]);
+export const metadata: Metadata = {
+  title: "All Articles | Sundaram Mutual",
+  description:
+    "Explore investing insights, market perspectives and practical personal finance guides from Sundaram Mutual.",
+};
+
+export default async function BlogPage() {
+  const result = await getBlogs();
 
   return (
-    <HomePage
-      blogs={blogsResult.data}
-      categories={categoriesResult.data.map((category) => category.name)}
-    />
+    <>
+      <SiteHeader />
+      <main id="main-content">
+        <BlogListing blogs={result.data || []} />
+      </main>
+      <SiteFooter />
+    </>
   );
 }

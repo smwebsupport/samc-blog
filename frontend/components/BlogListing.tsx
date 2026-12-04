@@ -24,9 +24,9 @@ const fallbackImages = [
   "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85",
 ];
 
-function imageUrl(blog: BlogCardData, index: number, strapiUrl: string) {
+function imageUrl(blog: BlogCardData, index: number) {
   return blog.featuredImage?.url
-    ? `${strapiUrl}${blog.featuredImage.url}`
+    ? `/blog${blog.featuredImage.url}` 
     : fallbackImages[index % fallbackImages.length];
 }
 
@@ -210,7 +210,7 @@ export default function BlogListing({ blogs }: { blogs: BlogCardData[] }) {
               {featuredBlog && (
                 <Link
                   className="blog-featured-card"
-                  href={`/blog/${featuredBlog.slug}`}
+                  href={`/${featuredBlog.slug}`}
                 >
                   <div className="blog-featured-copy">
                     <span className="article-tag">
@@ -229,8 +229,7 @@ export default function BlogListing({ blogs }: { blogs: BlogCardData[] }) {
                       Read analysis <span aria-hidden="true"><ArrowIcon /></span>
                     </span>
                   </div>
-                  <Image
-                    src={imageUrl(featuredBlog, 0, STRAPI_PUBLIC_URL)}
+                  <Image src={imageUrl(featuredBlog, 0)}
                     alt=""
                     width={1200}
                     height={800}
@@ -244,12 +243,11 @@ export default function BlogListing({ blogs }: { blogs: BlogCardData[] }) {
                   {remainingBlogs.map((blog, index) => (
                     <Link
                       className="blog-card"
-                      href={`/blog/${blog.slug}`}
+                      href={`/${blog.slug}`}
                       key={blog.documentId}
                     >
                       <div className="blog-card-image">
-                        <Image
-                          src={imageUrl(blog, index + 1, STRAPI_PUBLIC_URL)}
+                        <Image src={imageUrl(blog, index + 1)} 
                           alt=""
                           width={900}
                           height={600}

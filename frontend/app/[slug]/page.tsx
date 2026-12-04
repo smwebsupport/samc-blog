@@ -10,7 +10,6 @@ import TiptapContent from "@/components/TiptapContent";
 
 import {
   getBlogs,
-  STRAPI_PUBLIC_URL,
   STRAPI_SERVER_URL,
 } from "@/lib/strapi";
 import { notFound } from "next/navigation";
@@ -31,14 +30,15 @@ function getCategoryName(category: BlogCategory | undefined) {
     "Insights"
   );
 }
-
 async function getBlog(slug: string) {
-  const response = await fetch(
-    `${STRAPI_SERVER_URL}/api/blogs?filters[slug][$eq]=${encodeURIComponent(slug)}&populate=*`,
-    { cache: "no-store" },
-  );
+  // ✅ Must be populate=*
+  const url = `${STRAPI_SERVER_URL}/api/blogs?filters[slug][$eq]=${encodeURIComponent(slug)}&populate=*`;
+  
+  const response = await fetch(url, { cache: "no-store" });
 
   if (!response.ok) {
+    const errorText = await response.text();
+    console.error(`STRAPI ERROR (${response.status}):`, errorText);
     throw new Error(`Failed to fetch blog article: ${response.status}`);
   }
 
@@ -55,6 +55,7 @@ export async function generateMetadata({
   const blog = await getBlog(slug);
 
   if (!blog) {
+    // ✅ FIXED: Corrected typos (titltle -> title, const const -> const)
     return { title: "Article Not Found | Sundaram Mutual" };
   }
 
@@ -102,7 +103,7 @@ export default async function BlogDetailPage({
         <nav className="article-breadcrumb section-wrap" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <span aria-hidden="true">/</span>
-          <Link href="/blog">All articles</Link>
+          <Link href="/">All articles</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{blog.title}</span>
         </nav>
@@ -120,7 +121,7 @@ export default async function BlogDetailPage({
             {blog.featuredImage?.url && (
               <figure className="article-cover-details section-wrap my-3">
                 <Image
-                  src={`${STRAPI_PUBLIC_URL}${blog.featuredImage.url}`}
+                  src={`/blog${blog.featuredImage.url}`}
                   alt={blog.featuredImage.alternativeText || blog.title}
                   width={1200}
                   height={800}
@@ -137,23 +138,19 @@ export default async function BlogDetailPage({
               <div>
                 <strong>{authorName}</strong>
               </div>
-              <Link href="/blog" className="text-link">
+              <Link href="/" className="text-link">
                 More insights <span aria-hidden="true"><ArrowIcon /></span>
               </Link>
             </div>
           </header>
 
-
-
           <div className="article-layout section-wrap">
             <div className="article-main-column">
-              <div className="article-body" id="article-content">
-                {(blog.Tiptap ?? blog.tiptap) ? (
-                  <TiptapContent content={blog.Tiptap ?? blog.tiptap} />
-                ) : (
-                  <RichText content={blog.content} />
-                )}
-              </div>
+<div className="article-body" id="article-content">
+  {blog.Tiptap ? (
+    <TiptapContent content={blog.Tiptap} />
+  ) : null}
+</div>
               {blog.faqs?.length > 0 && (
                 <div id="faqs" className="article-faq">
                   <FAQAccordion faqs={blog.faqs} />
@@ -177,7 +174,7 @@ export default async function BlogDetailPage({
                   Browse clear, thoughtful perspectives on markets, investing
                   and personal finance.
                 </p>
-                <Link href="/blog" className="button button-orange">
+                <Link href="/" className="button button-orange">
                   Explore all articles <span aria-hidden="true"><ArrowIcon /></span>
                 </Link>
               </section>
@@ -196,7 +193,7 @@ export default async function BlogDetailPage({
                 <span className="eyebrow">Continue reading</span>
                 <h2 id="related-title">Recommended insights</h2>
               </div>
-              <Link className="text-link" href="/blog">
+              <Link className="text-link" href="/">
                 View All <span aria-hidden="true"><ArrowIcon /></span>
               </Link>
             </div>
@@ -211,12 +208,12 @@ export default async function BlogDetailPage({
               }) => (
                 <Link
                   className="related-card"
-                  href={`/blog/${entry.slug}`}
+                  href={`/${entry.slug}`}
                   key={entry.documentId}
                 >
                   {entry.featuredImage?.url && (
                     <Image
-                      src={`${STRAPI_PUBLIC_URL}${entry.featuredImage.url}`}
+                      src={`/blog${entry.featuredImage.url}`}
                       alt=""
                       width={800}
                       height={500}

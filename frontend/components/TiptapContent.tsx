@@ -12,7 +12,6 @@ import { renderToReactElement } from "@tiptap/static-renderer/pm/react";
 import type { NodeProps } from "@tiptap/static-renderer";
 import type { Node as PMNode } from "prosemirror-model";
 import type { ReactNode } from "react";
-import { STRAPI_PUBLIC_URL } from "@/lib/strapi";
 
 // EDIT these after checking the real button attributes in the saved JSON
 const BUTTON_ATTRS = ["label", "url", "href", "text", "variant", "openInNewTab"];
@@ -94,21 +93,14 @@ function TiptapImage({ node }: P) {
 
   if (!source) return null;
 
+  // Force relative path for the /blog basePath
   let src = source;
-  if (!/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(src)) {
-    if (!STRAPI_PUBLIC_URL) {
-      console.error(
-        "Cannot resolve Tiptap image URL: NEXT_PUBLIC_STRAPI_URL is not configured.",
-      );
-      return null;
-    }
-
-    try {
-      src = new URL(src, `${STRAPI_PUBLIC_URL}/`).toString();
-    } catch (error) {
-      console.error("Invalid Tiptap image URL:", error);
-      return null;
-    }
+  
+  if (source.includes('/uploads/')) {
+    const uploadPath = source.substring(source.indexOf('/uploads/'));
+    src = `/blog${uploadPath}`; 
+  } else if (!source.startsWith('/blog')) {
+    src = `/blog${source.startsWith('/') ? '' : '/'}${source}`;
   }
 
   return (
@@ -197,11 +189,15 @@ export default function TiptapContent({ content }: { content: unknown }) {
       extensions,
       content: documentContent as never,
       options: {
-        nodeMapping: { button: Button, callout: Callout, image: TiptapImage },
+        nodeMapping: { 
+          button: Button, 
+          callout: Callout, 
+          image: TiptapImage 
+        },
       },
     });
   } catch (error) {
-    console.error("TipTap render failed:", error);
+    console.error("TipTap render failed:", error); 
     return null;
   }
 

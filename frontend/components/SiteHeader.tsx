@@ -24,7 +24,7 @@ export default function SiteHeader({ variant = "standard" }: SiteHeaderProps) {
           onClick={() => setMenuOpen(false)}
         >
           <Image
-            src="/30_Years_logo.svg"
+            src="/blog/30_Years_logo.svg"
             alt="Sundaram Mutual Logo"
             width={160}
             height={48}

@@ -4,8 +4,8 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
   auth: {
     secret: env('ADMIN_JWT_SECRET')!,
     cookie: {
-      // The path must match the admin url path.
-      path: '/admin',
+      // ✅ FIX: Match the url path below
+      path: '/admin', 
     },
   },
   apiToken: {
@@ -24,6 +24,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
     promoteEE: env.bool('FLAG_PROMOTE_EE', true),
     docLinks: env.bool('FLAG_DOC_LINKS', true),
   },
+  // ✅ This is fine, the admin panel will live at IP:1337/admin
   url: '/admin', 
 });
 

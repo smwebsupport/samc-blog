@@ -9,7 +9,7 @@ export default function SiteFooter() {
         <div className="footer-brand-block">
           <Link className="brand footer-brand" href="/" aria-label="Sundaram Mutual home">
             <Image
-            src="/30_Years_logo.svg"
+            src="/blog/30_Years_logo.svg"
             alt="Sundaram Mutual Logo"
             width={220}
             height={80}
